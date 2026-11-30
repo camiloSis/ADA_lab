@@ -1,0 +1,392 @@
+%package list
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage[top=3cm, bottom=3cm, outer=3cm, inner=3cm]{geometry}
+\usepackage{multicol}
+\usepackage{graphicx}
+\usepackage{url}
+%\usepackage{cite}
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  urlcolor=black,
+  citecolor=black,
+  filecolor=black,
+  pdftitle={Informe de laboratorio 11 - Backtracking y Branch and Bound},
+  pdfauthor={Capatinta Almanza Camilo B. A.}
+}
+\usepackage{array}
+%\usepackage{multicol}
+\newcolumntype{x}[1]{>{\centering\arraybackslash\hspace{0pt}}p{#1}}
+\usepackage{natbib}
+\usepackage{pdfpages}
+\usepackage{multirow}
+\usepackage[normalem]{ulem}
+\useunder{\uline}{\ul}{}
+\usepackage{svg}
+\usepackage{xcolor}
+\usepackage{minted}
+
+%\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{array}
+
+\newcolumntype{M}[1]{>{\centering\arraybackslash}m{#1}}
+\newcolumntype{N}{@{}m{0pt}@{}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\itemEmail}{ccapatinta@unsa.edu.pe}
+\newcommand{\itemStudent}{Capatinta Almanza Camilo B. A.}
+\newcommand{\itemCourse}{Lab. Análisis y Diseño de Algoritmos}
+\newcommand{\itemCourseCode}{1702231}
+\newcommand{\itemSemester}{IV}
+\newcommand{\itemUniversity}{Universidad Nacional de San Agustín de Arequipa}
+\newcommand{\itemFaculty}{Facultad de Ingeniería de Producción y Servicios}
+\newcommand{\itemDepartment}{Departamento Académico de Ingeniería de Sistemas e Informática}
+\newcommand{\itemSchool}{Escuela Profesional de Ingeniería de Sistemas}
+\newcommand{\itemAcademic}{2026 - B}
+\newcommand{\itemInput}{26/11/2026}
+\newcommand{\itemOutput}{30/11/2026}
+\newcommand{\itemPracticeNumber}{11}
+\newcommand{\itemTheme}{Backtracking y Ramificación y Poda (Branch and Bound).}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage[english,spanish]{babel}
+\usepackage[utf8]{inputenc}
+\AtBeginDocument{\selectlanguage{spanish}}
+\renewcommand{\figurename}{Figura}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\tablename}{Tabla} %esto no funciona cuando se usa babel
+\AtBeginDocument{%
+	\renewcommand\tablename{Tabla}
+}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{40.51407pt}
+\renewcommand{\headrulewidth}{1pt}
+\renewcommand{\footrulewidth}{1pt}
+\fancyhead[L]{\raisebox{-0.2\height}{\includegraphics[width=3cm]{../img/logo_episunsa.png}}}
+\fancyhead[C]{\fontsize{7}{7}\selectfont	\itemUniversity \\ \itemFaculty \\ \itemDepartment \\ \itemSchool \\ \textbf{\itemCourse}}
+\fancyhead[R]{\raisebox{-0.2\height}{\includegraphics[width=1.2cm]{../img/logo_abet}}}
+\fancyfoot[L]{Estudiante Capatinta C.}
+\fancyfoot[C]{\itemCourse}
+\fancyfoot[R]{Página \thepage}
+
+% para el codigo fuente
+
+\usepackage{color, colortbl}
+\definecolor{dkgreen}{rgb}{0,0.6,0}
+\definecolor{gray}{rgb}{0.5,0.5,0.5}
+\definecolor{mauve}{rgb}{0.58,0,0.82}
+\definecolor{codebackground}{rgb}{0.95, 0.95, 0.92}
+\setminted{%
+  fontsize=\small,
+  breaklines,
+  linenos,
+  numbersep=6pt,
+  frame=lines,
+  framesep=3mm,
+  baselinestretch=1,
+  bgcolor=codebackground,
+  tabsize=3
+}
+\definecolor{tablebackground}{rgb}{0.8, 0, 0}
+
+\begin{document}
+	
+	\vspace*{10px}
+	
+	\begin{center}
+		\parbox{0.8\textwidth}{\centering\fontsize{17}{20}\selectfont\textbf{Informe de laboratorio \itemPracticeNumber}}
+	\end{center}
+	\begin{center}
+		\parbox{0.8\textwidth}{\centering\textbf{\Large Tema: \itemTheme}}
+	\end{center}
+	%\vspace*{0.5cm}	
+
+	\begin{flushright}
+		\begin{tabular}{|M{2.5cm}|N|}
+			\hline 
+			\rowcolor{tablebackground}
+			\color{white} \textbf{Nota}  \\
+			\hline 
+			     \\[30pt]
+			\hline 			
+		\end{tabular}
+	\end{flushright}	
+
+	\begin{table}[h!]
+		\begin{tabular}{|x{4.7cm}|x{4.8cm}|x{4.8cm}|}        
+			\hline 
+			\rowcolor{tablebackground}
+			\color{white} \textbf{Estudiante} & \color{white}\textbf{Escuela}  & \color{white}\textbf{Asignatura}   \\
+			\hline 
+			{\itemStudent \par \itemEmail} & \itemSchool & {\itemCourse \par Semestre: \itemSemester \par Código: \itemCourseCode}     \\
+			\hline 			
+		\end{tabular}
+	\end{table}		
+	
+	\begin{table}[H]
+		\begin{tabular}{|x{4.7cm}|x{4.8cm}|x{4.8cm}|}
+			\hline 
+			\rowcolor{tablebackground}
+			\color{white}\textbf{Laboratorio} & \color{white}\textbf{Tema}  & \color{white}\textbf{Duración}   \\
+			\hline 
+			\itemPracticeNumber & \itemTheme & 02 horas   \\
+			\hline 
+		\end{tabular}
+	\end{table}
+	
+	\begin{table}[H]
+		\begin{tabular}{|x{4.7cm}|x{4.8cm}|x{4.8cm}|}
+			\hline 
+			\rowcolor{tablebackground}
+			\color{white}\textbf{Semestre académico} & \color{white}\textbf{Fecha de inicio}  & \color{white}\textbf{Fecha de entrega}   \\
+			\hline 
+			\itemAcademic & \itemInput &  \itemOutput  \\
+			\hline 
+		\end{tabular}
+	\end{table}
+	
+	\clearpage
+	\phantomsection
+	\pdfbookmark[1]{Índice}{indice}
+	\begin{center}
+		\textbf{\Large Índice}
+	\end{center}
+	\vspace{0.5cm}
+	\tableofcontents
+	\clearpage
+	
+	\section{Ejercicios propuestos por el docente}
+
+    \subsection{Branch and Bound: Mochila 0/1}
+
+        \inputminted{cpp}{../e-p/mochila_branch_bound.cpp}
+
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=0.95\textwidth]{../img/mochilabb.png}
+            \caption{Ejecución de \texttt{mochila\_branch\_bound.cpp}.}
+            \label{fig:mochila_branch_bound}
+        \end{figure}
+
+        \begin{itemize}
+            \item 
+        \end{itemize}
+
+    \subsection{Backtracking: 8-Reinas}
+
+        \inputminted{cpp}{../e-p/n_reinas.cpp}
+
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=0.95\textwidth]{../img/reinas.png}
+            \caption{Ejecución de \texttt{n\_reinas.cpp}.}
+            \label{fig:n_reinas}
+        \end{figure}
+
+        \begin{itemize}
+            \item 
+        \end{itemize}
+
+\section{Ejercicios/Problemas propuestos}
+
+\subsection{Header \texttt{nreinas.h} para los ejercicios 1 y 2}
+
+\inputminted{cpp}{../e-n/nreinas.h}
+
+Contiene la forma de resolver el problema de las N-Reinas probando y retrocediendo. Va colocando una reina por fila y, en cada casilla, pregunta si alguna reina anterior la ataca. Si la ataca, la descarta y no sigue por ese camino; si no, avanza a la fila siguiente. Cuando llega al final con todas las reinas puestas, cuenta una solución. Mientras trabaja lleva la cuenta de cuántas colocaciones válidas visitó (los nodos), y puede detenerse en la primera solución o seguir hasta recorrer todas. Los ejercicios 1 y 2 usan este mismo código, y solo cambia cuándo se detiene. Funciona de la siguiente manera:
+
+\begin{itemize}
+    \item \textbf{Representación:} \texttt{col[fila]} guarda la columna de la reina de esa fila. Al colocar una reina por fila, las filas nunca chocan y no hace falta revisarlas.
+    \item \textbf{Poda:} \texttt{esSegura} rechaza una casilla si una reina anterior comparte columna (\texttt{col[f] == c}) o diagonal (\texttt{|col[f]-c| == |f-fila|}). Las casillas rechazadas no se exploran, y eso es lo que poda el árbol.
+    \item \textbf{Recursión:} \texttt{backtrack(fila)} prueba cada columna segura, la coloca, baja a la fila siguiente y retrocede solo al volver de la llamada. Se implementa con una lambda (\texttt{std::function}) que captura el estado, en lugar de variables globales como en la guía.
+    \item \textbf{Conteo:} un nodo es una colocación válida, incluido el tablero vacío (\texttt{nodos = 1} al inicio), igual que la tabla 3 de la guía. \texttt{revisiones} cuenta las llamadas a \texttt{esSegura}.
+    \item \textbf{Modo primera solución:} con \texttt{soloPrimera = true}, al llegar a \texttt{fila == n} se activa la bandera \texttt{parar}. El \texttt{for} de cada nivel la consulta (\texttt{c < n \&\& !parar}), así que todas las llamadas pendientes terminan sin explorar más.
+\end{itemize}   
+
+\subsection{Ejercicio 1}
+
+Implementa backtracking para N-Reinas con $n = 6$ y $n = 10$. Cuenta las soluciones y los nodos explorados en cada caso. ¿Cómo crece el número de nodos explorados al aumentar $n$?
+
+\inputminted{cpp}{../e-n/e1.cpp}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{../img/e1.png}
+    \caption{Crecimiento comparado de combinaciones completas y nodos podados para N-Reinas.}
+    \label{fig:e1}
+\end{figure}
+
+La curva permite observar la forma del crecimiento: $n^n$ crece muy por delante del recorrido con backtracking, pero ambos aumentan rápidamente al pasar de $n=4$ a $n=10$. Para interpretar el costo real conviene notar que la separación aparece progresivamente y no corresponde a un ahorro constante: la calidad de la poda depende de cuántas casillas atacadas pueden descartarse en las filas superiores.
+
+\begin{itemize}
+    \item \texttt{resolverNReinas(n)} (de \texttt{nreinas.h}): hace el backtracking completo y devuelve soluciones, nodos y revisiones.
+    \item Ciclo \texttt{for n = 4..10}: repite el mismo experimento para cada tamaño y arma la tabla.
+    \item \texttt{previo}: guarda los nodos del $n$ anterior para calcular cuántas veces crece el número de nodos de un $n$ al siguiente.
+    \item \texttt{pow(n, n)}: las combinaciones que habría que revisar sin poda, para comparar contra los nodos reales.
+\end{itemize}   
+
+\subsection{Ejercicio 2}
+
+Modifica el backtracking de N-Reinas para que se detenga e imprima solo la PRIMERA solución encontrada, en lugar de contarlas todas. ¿Cuántos nodos se exploran en ese caso comparado con contar las 92 soluciones completas?
+
+\inputminted{cpp}{../e-n/e2.cpp}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.86\textwidth]{../img/e2.png}
+    \caption{Primera solución de 8-Reinas y efecto del criterio de parada sobre los nodos.}
+    \label{fig:e2}
+\end{figure}
+
+El tablero y la barra representan dos decisiones distintas del mismo algoritmo. El tablero verifica geométricamente la validez de la primera solución encontrada; la barra muestra por qué detener la búsqueda al completar el objetivo puede ser mucho más económico que enumerar todas las soluciones. La diferencia no modifica la exactitud de la solución, sino el alcance de recorrido del árbol.
+
+\begin{itemize}
+    \item \texttt{resolverNReinas(8, true)}: versión que se detiene al encontrar una solución.
+    \item \texttt{resolverNReinas(8, false)}: versión que cuenta las 92 soluciones, como en la guía.
+    \item \texttt{primera.primera}: vector con la columna de la reina de cada fila, que sirve para imprimir las coordenadas y el tablero con \texttt{R} y \texttt{.}.
+    \item Porcentaje final: nodos de la primera solución sobre nodos totales, para mostrar cuánto se ahorra.
+\end{itemize}   
+
+\subsection{Header \texttt{mochila.h} para los ejercicios 3 y 4}
+
+\inputminted{cpp}{../e-n/mochila.h}
+
+Reúne todo lo que se necesita para trabajar con la mochila: cómo se describe un artículo, cómo se crea una instancia (la de la guía o una aleatoria) y los dos métodos para resolverla. Uno es Branch and Bound, que antes de seguir por una rama calcula lo máximo que podría lograr desde ahí, y si ni en el mejor caso supera lo ya encontrado, la descarta. El otro es el backtracking sin cota, que no calcula nada de eso y prueba todos los subconjuntos, y sirve como punto de comparación. Los ejercicios 3 y 4 comparten este archivo, de modo que ambos métodos se miden sobre los mismos datos. Funciona de la siguiente manera:
+
+\begin{itemize}
+    \item \textbf{crearMochila:} ordena los artículos por razón valor/peso decreciente. Ese orden es indispensable para que la cota sea correcta.
+    \item \textbf{generarMochila(n, semilla):} instancia reproducible. Usa \texttt{mt19937} directamente (no las distribuciones de \texttt{<random>}, que dependen del compilador). Pesos en $[1, 30]$, valores en $[1, 60]$, capacidad igual a la mitad del peso total.
+    \item \textbf{cota(M, i, peso, valor):} relajación fraccionaria. Llena con los artículos que siguen y toma una fracción del primero que no entra. Siempre sobreestima el valor alcanzable, por eso podar con ella nunca descarta el óptimo.
+    \item \textbf{branchAndBound:} en cada nodo cuenta la visita, retorna si el peso excede la capacidad, actualiza \texttt{mejor}, y poda si \texttt{cota} $\leq$ \texttt{mejor}. Luego ramifica en llevar y no llevar. Cuenta todos los nodos visitados, incluidos los infactibles y los podados (así llega a los 61 de la guía).
+    \item \textbf{backtrackingSinCota(M, podarCapacidad):} con \texttt{false} visita los $2^{n+1}-1$ nodos, equivalente a probar todos los subconjuntos. Con \texttt{true} solo corta las ramas que ya exceden la capacidad (poda por factibilidad), sin usar ninguna cota de optimalidad.
+    \item \textbf{instanciaGuia12():} los 12 artículos del ejercicio resuelto (capacidad 45).
+\end{itemize}   
+
+\subsection{Ejercicio 3}
+
+Implementa Branch and Bound para una mochila 0/1 con 20 artículos generados aleatoriamente. Compara el número de nodos explorados contra $2^{20}$ (fuerza bruta).
+
+\inputminted{cpp}{../e-n/e3.cpp}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{../img/e3.png}
+    \caption{Variación del número de nodos explorados por Branch and Bound en diez instancias de 20 artículos.}
+    \label{fig:e3}
+\end{figure}
+
+El gráfico complementa la comparación con $2^{20}$ al mostrar que el ahorro no es idéntico para todas las instancias. Las líneas de referencia permiten apreciar cómo se distribuyen los casos alrededor del promedio y dónde aparece el peor resultado observado. Esto también ayuda a interpretar la advertencia de que Branch and Bound conserva el óptimo, pero su eficiencia práctica puede variar con los pesos y valores.
+
+\begin{itemize}
+    \item \texttt{generarMochila(20, 2026)}: crea la instancia con semilla fija, para que el resultado sea reproducible.
+    \item \texttt{branchAndBound(M)}: devuelve el valor óptimo y los nodos explorados.
+    \item \texttt{backtrackingSinCota(M)}: aquí solo sirve para comprobar que el óptimo encontrado es correcto.
+    \item \texttt{FUERZA\_BRUTA}: desplaza el valor 1, $N$ posiciones a la izquierda; para $N=20$ produce $2^{20}=1\,048\,576$, el número contra el que se compara.
+    \item Ciclo de semillas 1 a 10: calcula el promedio y el peor caso observado para mostrar que el ahorro no depende de una sola instancia.
+\end{itemize}   
+
+\subsection{Ejercicio 4}
+
+Implementa backtracking SIN función de cota (es decir, probando todos los subconjuntos posibles de la mochila 0/1) y compara su tiempo de ejecución contra el Branch and Bound del ejercicio resuelto, usando la misma instancia de 12 artículos.
+
+\inputminted{cpp}{../e-n/e4.cpp}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{../img/e4.png}
+    \caption{Comparación conjunta del trabajo realizado y del tiempo medio para cada método de mochila.}
+    \label{fig:e4}
+\end{figure}
+
+Las dos escalas permiten separar dos efectos que una sola tabla podría mezclar: el número de nodos visitados expresa el alcance de la búsqueda, mientras que el tiempo muestra su costo efectivo en la máquina. El método con cota reduce ambos resultados, pero no porque realice exactamente el mismo recorrido más rápido: evita visitar buena parte del árbol antes de ejecutar las llamadas recursivas.
+
+\begin{itemize}
+    \item \texttt{instanciaGuia12()}: los 12 artículos con capacidad 45, la instancia exacta del ejercicio resuelto.
+    \item \texttt{microsegundos(f, reps)}: plantilla que ejecuta una función \texttt{reps} veces y devuelve el tiempo medio por corrida.
+    \item \texttt{reps}: repeticiones suficientes para estabilizar la medición de operaciones que duran microsegundos.
+    \item \texttt{backtrackingSinCota(M, true)}: la variante extra separa la poda por capacidad de la poda por optimalidad.
+    \item Columna \texttt{veces más lento}: el tiempo de cada método dividido por el de Branch and Bound.
+\end{itemize}   
+\subsection{Ejercicio 5}
+
+Aplica backtracking al problema de suma de subconjuntos (subset sum): dado un conjunto de números y un valor objetivo, determinar si existe un subconjunto cuya suma sea exactamente ese valor. Identifica qué condición usarías para podar ramas.
+
+\inputminted{cpp}{../e-n/e5.cpp}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.86\textwidth]{../img/e5.png}
+    \caption{Reducción de nodos de suma de subconjuntos al aplicar las podas por exceso y por suma restante.}
+    \label{fig:e5}
+\end{figure}
+
+La gráfica evidencia que la poda no tiene el mismo impacto en todos los casos: si se encuentra pronto una solución, puede detener el recorrido anticipadamente; si el objetivo es mayor que la suma total o tiene una propiedad incompatible con el conjunto, una sola condición puede descartar toda la raíz. En el caso imposible formado por números pares y objetivo impar, las podas no prueban cada combinación: utilizan incompatibilidad aritmética y suma restante para eliminar ramas más lentamente, aunque todavía más eficientemente que revisar todo.
+
+\begin{itemize}
+    \item \texttt{subsetSum(nums, objetivo, podar)}: hace la búsqueda y devuelve si existe, el subconjunto y los nodos.
+    \item Poda 1 (\texttt{suma > objetivo}): como todos los números son positivos, si ya nos pasamos no hay forma de volver.
+    \item Poda 2 (\texttt{suma + restante[i] < objetivo}): si ni tomando todo lo que queda se llega al objetivo, la rama no sirve.
+    \item \texttt{restante[i]}: la suma de los números desde la posición $i$ en adelante, precalculada para evaluar la poda 2 de forma inmediata.
+    \item Orden descendente (\texttt{sort(nums.rbegin(), nums.rend())}): coloca primero los números grandes para que las podas actúen antes.
+    \item \texttt{actual}: guarda el subconjunto en construcción y retrocede al deshacer una decisión.
+    \item \texttt{caso(nums, objetivo)}: corre las dos versiones, imprime el resultado y compara los nodos con $2^n$.
+\end{itemize}   
+
+\section{Cuestionario}
+
+\begin{enumerate}
+    \item \textbf{¿Qué hace más rápido a backtracking si también explora el mismo espacio de soluciones que la fuerza bruta?}
+
+    La fuerza bruta genera o representa una decisión completa antes de comprobar si cumple las restricciones. En cambio, backtracking valida cada decisión parcial y aplica una poda tan pronto como detecta que el camino ya no puede producir una solución válida. Por ejemplo, en N-Reinas una casilla atacada se rechaza antes de bajar a la fila siguiente. Backtracking no cambia el conjunto posible de soluciones: evita recorrer por completo las ramas que ya saben que deben descartarse.
+
+    \item \textbf{¿Qué función cumple la poda dentro de un algoritmo de backtracking?}
+
+    La poda elimina ramas del árbol de decisiones cuando una restricción demuestra que ninguna solución descendiente puede ser válida o más conveniente. Actúa como una regla de descarte anticipado: evita llamadas recursivas innecesarias y conserva en memoria una porción menor del espacio de búsqueda. En suma de subconjuntos, por ejemplo, una suma mayor que el objetivo ya no puede corregirse si todos los números son positivos.
+
+    \item \textbf{¿Qué es la función de cota en Branch and Bound y por qué debe ser una sobreestimación?}
+
+    La función de cota calcula el mejor valor que teóricamente podría alcanzarse desde un nodo determinado. En la mochila fraccionaria se consideran completos los artículos que aún caben y una fracción del siguiente artículo. Esta relajación permite alcanzar valores mayores o iguales que los obtenidos con decisiones enteras, por lo que constituye una sobreestimación segura.
+
+    Si la cota fuera una subestimación, una rama podría descartarse aunque todavía existiera una solución entera con un valor mayor que el mejor encontrado hasta ese momento. Al ser una sobreestimación y cumplir además $\text{cota} \leq \text{mejor}$, se garantiza que ninguna solución descendiente puede mejorar el óptimo ya conocido.
+
+    \item \textbf{¿Por qué Branch and Bound explora tan pocos nodos en la mochila 0/1?}
+
+    Primero ramifica cada artículo en las decisiones «llevar» y «no llevar». Después usa una cota fraccionaria para estimar el máximo valor alcanzable desde el estado actual. Cuando esa cota no supera el mejor valor entero encontrado, descarta toda la rama sin explorar sus hojas.
+
+    En la instancia aleatoria de 20 artículos el método encontró el óptimo 410 visitando 63 nodos, frente a $2^{20}=1\,048\,576$ subconjuntos de la fuerza bruta. En las diez semillas verificadas el promedio fue 60 nodos y el máximo observado fue 103. Este ahorro no siempre es constante, pues depende de los pesos, valores y capacidad que determinan si muchas ramas quedan superadas por la mejor solución.
+
+    \item \textbf{¿Cuándo conviene usar backtracking, Branch and Bound o metaheurísticas?}
+
+    Backtracking resulta apropiado para problemas de factibilidad o enumeración, como N-Reinas o suma de subconjuntos, especialmente cuando existen restricciones claras para podar decisiones parciales. Branch and Bound conviene en problemas de optimización con solución exacta, como la mochila 0/1, siempre que sea posible calcular una cota válida que descarte ramas sin riesgo.
+
+    Las heurísticas y metaheurísticas convienen cuando el tamaño del problema impide un recorrido exacto y se acepta una solución buena sin garantizar el óptimo. A cambio de menor costo de cómputo pueden producir soluciones subóptimas. En consecuencia, se prefieren métodos exactos con poda cuando existe suficiente tiempo y se necesita certeza; se prefieren metaheurísticas cuando el espacio es muy grande y la prioridad es obtener rápidamente una solución razonable.
+\end{enumerate}
+
+\section{Conclusiones}
+
+\begin{itemize}
+    \item Backtracking reduce el recorrido de un problema al validar las decisiones parciales y podar las ramas que ya contradicen una restricción. En 8-Reinas se encontraron las 92 soluciones con 2057 colocaciones válidas y 15720 revisiones de seguridad; al detenerse en la primera solución solo fueron necesarios 114 nodos.
+
+    \item El análisis de N-Reinas mostró que el crecimiento del trabajo sigue siendo significativo al aumentar $n$. Para $n=6$ se encontraron 4 soluciones con 153 nodos; para $n=10$ se encontraron 724 soluciones con 35539 nodos. Esta comparación confirma que la poda mejora mucho respecto de $n^n$, aunque no elimina por completo el crecimiento exponencial.
+
+    \item Branch and Bound combina ramificación, una cota optimista y poda por optimalidad. En la instancia de 20 artículos encontró el valor óptimo 410 con 63 nodos. Las pruebas con otras semillas mostraron que el número de nodos puede cambiar según los datos, pero en ningún caso se perdió el carácter exacto del método.
+
+    \item En la instancia de 12 artículos, Branch and Bound encontró el óptimo 115 con 61 nodos. El backtracking sin cota visitó 8191 nodos y la variante que solo poda por capacidad visitó 6433. Además, la medición mostró tiempos medios de aproximadamente 2.821, 168.125 y 124.819 microsegundos, respectivamente.
+
+    \item En suma de subconjuntos se verificaron dos tipos de poda: rechazar sumas mayores que el objetivo y descartar ramas cuya suma restante no permite alcanzar el objetivo. Por ejemplo, para el objetivo 600 se redujo el recorrido de 8191 a 1 nodo. La eficiencia observada confirma que las podas son útiles, pero su cantidad depende del conjunto y del objetivo.
+
+    \item Los resultados muestran que el valor de una poda depende de qué tan pronto puede demostrarse que una rama será inválida o no superará una solución conocida. Un buen diseño de algoritmo requiere tanto elegir estructuras adecuadas como ordenar las decisiones para que estas pruebas puedan aplicarse cuanto antes.
+
+    \item En problemas pequeños o con restricciones fuertes conviene utilizar métodos exactos con poda. En problemas grandes donde no es viable obtener el óptimo, las heurísticas pueden ser preferibles si se acepta sacrificar exactitud a cambio de una solución obtenida en menos tiempo.
+\end{itemize}
+\end{document}
