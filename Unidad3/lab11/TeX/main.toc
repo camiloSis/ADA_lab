@@ -13,3 +13,9 @@
 \contentsline {subsection}{\numberline {2.7}Ejercicio 5}{15}{subsection.2.7}%
 \contentsline {section}{\numberline {3}Cuestionario}{18}{section.3}%
 \contentsline {section}{\numberline {4}Conclusiones}{19}{section.4}%
+\contentsline {section}{\numberline {A}Capturas de pantalla de ejercución de los 5 ejercicios}{20}{section.A}%
+\contentsline {subsection}{\numberline {A.1}Captura de pantalla del primer ejercicio}{20}{subsection.A.1}%
+\contentsline {subsection}{\numberline {A.2}Captura de pantalla del segundo ejercicio}{20}{subsection.A.2}%
+\contentsline {subsection}{\numberline {A.3}Captura de pantalla del tercer ejercicio}{21}{subsection.A.3}%
+\contentsline {subsection}{\numberline {A.4}Captura de pantalla del cuarto ejercicio}{21}{subsection.A.4}%
+\contentsline {subsection}{\numberline {A.5}Captura de pantalla del quinto ejercicio}{22}{subsection.A.5}%

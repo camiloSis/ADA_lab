@@ -179,7 +179,9 @@
         \end{figure}
 
         \begin{itemize}
-            \item 
+            \item El programa resuelve una mochila 0/1 usando ramificación binaria: en cada artículo decide si se incluye o se excluye.
+            \item Los artículos se ordenan por valor/peso y la función \texttt{cota} calcula una relajación fraccionaria optimista. Si esa cota no supera el mejor valor entero encontrado, poda toda la rama.
+            \item Con capacidad 45 encuentra el valor óptimo 115 explorando 61 nodos, frente a los 4096 subconjuntos de la fuerza bruta.
         \end{itemize}
 
     \subsection{Backtracking: 8-Reinas}
@@ -194,7 +196,9 @@
         \end{figure}
 
         \begin{itemize}
-            \item 
+            \item El programa coloca una reina por fila y usa la función \texttt{esSegura} para comprobar ataque por columna o diagonal.
+            \item Cuando una casilla queda atacada, el algoritmo no continúa por esa rama y retrocede a probar otra columna.
+            \item La ejecución encuentra las 92 soluciones de 8-Reinas explorando 2057 colocaciones válidas, una reducción frente a las $8^8$ combinaciones posibles.
         \end{itemize}
 
 \section{Ejercicios/Problemas propuestos}
@@ -389,4 +393,48 @@ La gráfica evidencia que la poda no tiene el mismo impacto en todos los casos: 
 
     \item En problemas pequeños o con restricciones fuertes conviene utilizar métodos exactos con poda. En problemas grandes donde no es viable obtener el óptimo, las heurísticas pueden ser preferibles si se acepta sacrificar exactitud a cambio de una solución obtenida en menos tiempo.
 \end{itemize}
+\clearpage
+\appendix
+\section{Capturas de pantalla de ejercución de los 5 ejercicios}
+
+\subsection{Captura de pantalla del primer ejercicio}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{../img/ej1.png}
+    \caption{Ejecución de e1.cpp}
+    \label{fig:ej1}
+\end{figure}
+
+\subsection{Captura de pantalla del segundo ejercicio}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{../img/ej2.png}
+    \caption{Ejecución de e2.cpp}
+    \label{fig:ej2}
+\end{figure}
+
+\subsection{Captura de pantalla del tercer ejercicio}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{../img/ej3.png}
+    \caption{Ejecución de e3.cpp}
+    \label{fig:ej3}
+\end{figure}
+
+\subsection{Captura de pantalla del cuarto ejercicio}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{../img/ej4.png}
+    \caption{Ejecución de e4.cpp}
+    \label{fig:ej4}
+\end{figure}
+
+\subsection{Captura de pantalla del quinto ejercicio}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{../img/ej5.png}
+    \caption{Ejecución de e5.cpp}
+    \label{fig:ej5}
+\end{figure}
+
 \end{document}

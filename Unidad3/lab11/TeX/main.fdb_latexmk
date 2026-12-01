@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1796008113.59037 "main.tex" "main.pdf" "main" 1796008117.56089 0
+["pdflatex"] 1796094839.68873 "/home/camiloasd/Documentos/VS_ALT/lab_ADA/ActividadesLaboratorioADA-A/Unidad3/lab11/TeX/main.tex" "main.pdf" "main" 1796094846.04739 0
   "../e-n/e1.cpp" 1796005037.22172 1162 6a641cd876c9481ff1cd55294e04e4d2 ""
   "../e-n/e2.cpp" 1796005048.67524 1365 83311564ac6b9de66944fb4898173c88 ""
   "../e-n/e3.cpp" 1796005084.39243 2194 2e9ff1df5acc873dc2a10616d41779e6 ""
@@ -14,10 +14,16 @@
   "../img/e3.png" 1796006989.71185 58241 9ee652f92968777c9495040a1b047a69 ""
   "../img/e4.png" 1796006990.74487 62976 9f2e4b66ed4e3b019cf154d10a09679e ""
   "../img/e5.png" 1796006991.18888 51738 52da6cd1cf82e41bc352436cd369b866 ""
+  "../img/ej1.png" 1796094713.93194 52847 27d54530d5a49e129bac706783de76d5 ""
+  "../img/ej2.png" 1796094738.70925 41222 332240a1877a6a307e12aa31008f8d9d ""
+  "../img/ej3.png" 1796094772.35257 106406 46bd45510668cc664576e7f334d70d4f ""
+  "../img/ej4.png" 1796094809.08099 45976 57feac6b87abc8f75dd4af1498fd1465 ""
+  "../img/ej5.png" 1796094839.10278 59838 1c7f149000c4b30888acba63518b5b55 ""
   "../img/logo_abet.png" 1795996093.26879 6307 66ff7f82180b3b29c348bdae974447b6 ""
   "../img/logo_episunsa.png" 1795996096.2514 6815 7da1fe7727dad63b523d0fbca337594d ""
   "../img/mochilabb.png" 1796006354.15879 53533 1de56019113a9256c9c5e3c56cc9517d ""
   "../img/reinas.png" 1796006388.34539 40707 1a9e23597d46822e959584e29b5845b8 ""
+  "/home/camiloasd/Documentos/VS_ALT/lab_ADA/ActividadesLaboratorioADA-A/Unidad3/lab11/TeX/main.tex" 1796094590.48422 26341 678c9ccc1fd5e6dd32e565d16f6948cd ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1246382020 1004 54797486969f23fa377b128694d548df ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmbx10.tfm" 1136768653 1328 c834bbb027764024c09d3d2bf908b5f0 ""
@@ -170,10 +176,10 @@
   "_minted/F5DD5A6CB670E30DA426026B2A525CB3.highlight.minted" 1795998262.13865 7800 a68a95bc657d5a89bba38936b415fb4e ""
   "_minted/_FAD58DE7366495DB4650CFEFAC2FCD61.index.minted" 1796005982.29294 718 c7526dfab8719d4298272d916d30d3c4 ""
   "_minted/default.style.minted" 1795996458.75538 6426 e1fb43a91491f41b33310478eee48cdb ""
-  "main.aux" 1796008117.44543 4911 e1e63ce946851d68f3c828f91b6afbdd "pdflatex"
-  "main.out" 1796008117.45143 2257 c0bfb5c63bd8b2c2bc6f07d20e67f4b8 "pdflatex"
-  "main.tex" 1796008106.0048 24295 612e5794e6d676de48e65d7f3b822b89 ""
-  "main.toc" 1796008117.45372 1184 0ef43699720470d952870fed955eae3c "pdflatex"
+  "main.aux" 1796094845.93287 6928 942b401eab3acec6265758f0016ba5fa "pdflatex"
+  "main.out" 1796094845.93687 3968 87629ac756a63de87b20968322f7ca57 "pdflatex"
+  "main.tex" 1796094590.48422 26341 678c9ccc1fd5e6dd32e565d16f6948cd ""
+  "main.toc" 1796094845.93787 1832 e9d782e847f1886d94690fe4a40ece9a "pdflatex"
   (generated)
   "main.aux"
   "main.log"
